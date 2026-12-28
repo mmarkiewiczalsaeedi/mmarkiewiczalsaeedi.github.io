@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Page not found</title>
+    <script>
+        // Old project addresses that moved to shorter names
+        var moved = {
+            'mit_portfolio_project': 'portfolio',
+            'module_7_pacman_exercise': 'pacman-animation',
+            'module_8_eye_exercise': 'following-eyes',
+            'module_9_realtimebustracker_exercise': 'bus-tracker'
+        };
+        var parts = location.pathname.split('/');
+        var target = moved[(parts[1] || '').toLowerCase()];
+        if (target) {
+            location.replace('/' + target + '/' + parts.slice(2).join('/') + location.hash);
+        }
+    </script>
+</head>
+<body>
+    <p>Page not found. <a href="/portfolio/">Go to my portfolio</a></p>
+</body>
+</html>
